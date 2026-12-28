@@ -3,43 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Kwon: Catching Construction Misses on Paper</title>
-<meta name="description" content="Three construction AI systems built to catch misses on paper: problem, guardrails, result.">
-<style>@page{size:letter;margin:.5in .65in}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#1F2937;background:#fff;max-width:760px;margin:0 auto;padding:32px 20px;font-size:16px;line-height:1.5}h1{font-size:27px;line-height:1.2;color:#0F172A;margin:0 0 8px}h2{font-size:18px;color:#0F172A;border-top:1px solid #CBD5E1;padding-top:12px;margin:18px 0 6px}p{margin:0 0 8px}ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:#1D4ED8;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #CBD5E1;margin:16px 0 10px}hr~p,ol{font-size:13px;color:#4B5563}ol{padding-left:20px;margin:0}
-@media print{body{max-width:none;padding:0;font-size:10.8pt;line-height:1.42}h1{font-size:18pt}h2{font-size:11.5pt;margin:9px 0 4px;padding-top:7px}p{margin-bottom:5px}li{margin-bottom:3px}hr{margin:8px 0 6px}hr~p,ol{font-size:8.4pt}}</style>
+<title>David Kwon | Checking What the Low Bid Covers</title>
+<meta name="description" content="David Kwon helps contractors catch missing work before they sign and teaches teams to check AI findings against the original documents.">
+<style>
+  @page { size: letter; margin: .50in .63in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #23374b; background: #f5f7f7; font: 17px/1.55 Arial, Helvetica, sans-serif; }
+  main { max-width: 830px; margin: 30px auto; background: white; padding: 38px 52px; border-top: 6px solid #136c67; }
+  h1,h2,p { margin: 0; }
+  header { color: #405268; font-size: 15px; }
+  header strong { display: block; font-size: 26px; color: #102b42; line-height: 1.18; }
+  a { color: #125678; text-underline-offset: 3px; display: inline-block; }
+  address { font: inherit; margin-top: 5px; }
+  address a { margin-right: 14px; }
+  h1 { font-size: clamp(30px,4vw,43px); color: #102b42; line-height: 1.1; letter-spacing: -.02em; margin: 30px 0 15px; }
+  .lead { font-size: 1.1em; }
+  section { border-top: 1px solid #c3d2d7; margin-top: 23px; padding-top: 16px; break-inside: avoid; }
+  h2 { color: #0e635e; font-size: 22px; line-height: 1.2; margin-bottom: 7px; }
+  section p+p { margin-top: 10px; }
+  strong { color: #112d43; }
+  footer { margin-top: 25px; border-top: 2px solid #136c67; padding-top: 14px; }
+  small { font-size: .84em; color: #435469; }
+  @media screen and (max-width: 830px) { main { padding: 25px 5vw; margin: 0; } }
+  @media screen and (max-width: 550px) { address a { display: block; margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; } }
+  @media print {
+    body { background: white; font-size: 10.8pt; line-height: 1.39; }
+    main { max-width: none; margin: 0; padding: 8pt 0 0; border-top-width: 3pt; }
+    header { font-size: 9.7pt; }
+    header strong { font-size: 18pt; }
+    address { margin-top: 2pt; }
+    address a { margin-right: 7pt; }
+    h1 { font-size: 19pt; margin: 14pt 0 6pt; }
+    .lead { font-size: 11pt; }
+    section { margin-top: 10pt; padding-top: 7pt; }
+    h2 { font-size: 12.3pt; margin-bottom: 4pt; }
+    section p+p { margin-top: 4pt; }
+    footer { margin-top: 11pt; padding-top: 7pt; }
+  }
+</style>
 </head>
 <body>
 <main>
-<h1>David Kwon: Catching Construction Misses on Paper</h1>
-<p>Construction &amp; Preconstruction Operator | Human-in-the-Loop AI Systems | OSHA 30</p>
-<p><a href="mailto:dksolco@gmail.com">dksolco@gmail.com</a> | <a href="https://www.linkedin.com/in/dae-kwon-3aba0b418">linkedin.com/in/dae-kwon-3aba0b418</a> | <a href="https://github.com/dksolco-oss">github.com/dksolco-oss</a></p>
-<p>A pipe conflict under a slab is an RFI if you catch it on paper. After the pour, you're cutting concrete. I build AI systems to catch it on paper.</p>
-<h2>1. Blueprint database</h2>
-<ul>
-<li><strong>Problem:</strong> Scope hides across up to 200 pages of notes, schedules, and details. No one holds it all in memory.</li>
-<li><strong>Workflow and guardrails:</strong> Every sheet goes into one database, linked across trades. Each answer cites its sheet. When readings differ or sheets conflict, the reviewer sees the exact spot on the drawing, the sheet and page, and the choices. A person decides.</li>
-<li><strong>Result:</strong> Cut drawing review by about 4 days (75%) for a specialty subcontractor. At an industrial general contractor, takeoff prep went from about 1.5 weeks to about 2 days, and rooftop-unit curb gaps were flagged before buyout.</li>
-</ul>
-<h2>2. Three AIs, one foundation budget</h2>
-<ul>
-<li><strong>Problem:</strong> A manufacturing plant needed a foundation budget from early drawings, with no soils report.</li>
-<li><strong>Workflow and guardrails:</strong> Three AI models did separate takeoffs. I settled the differences against the drawings and priced it with a real subcontractor's input.</li>
-<li><strong>Result:</strong> Two independent wall-footing counts landed within 1%. The AI-only price was below 60% of the final budget, which is why a person prices the work.</li>
-</ul>
-<h2>3. Submittals checked by a person</h2>
-<ul>
-<li><strong>Problem:</strong> A storefront wind-load submittal was due, and the supplier had no engineering documents.</li>
-<li><strong>Workflow and guardrails:</strong> AI finds the published engineering source. A person checks it against the regional code.</li>
-<li><strong>Result:</strong> The company adopted the format.</li>
-</ul>
-<h2>Why a database and a person</h2>
-<p>In one inspection study, people working alone found 63% of errors [1]. AI reads drawing text at up to 0.95 accuracy, but often scores only 0.40–0.55 counting symbols [2]. So the database remembers, and a person checks.</p>
-<hr>
-<p>Results are my own on-the-job timings. Employers and clients are confidential.</p>
-<ol>
-<li>Panko 1999, spreadsheet inspection, summarized in <a href="https://arxiv.org/pdf/1602.02601">arxiv.org/pdf/1602.02601</a></li>
-<li>AECV-Bench, 2026: <a href="https://arxiv.org/abs/2601.04819">arxiv.org/abs/2601.04819</a></li>
-</ol>
+<header>
+  <strong>David Kwon</strong>
+  <p>Construction AI Implementation | Preconstruction &amp; Operations | OSHA 30</p>
+  <address><a href="mailto:dksolco@gmail.com">dksolco@gmail.com</a>
+  <a href="https://www.linkedin.com/in/dae-kwon-3aba0b418/">linkedin.com/in/dae-kwon-3aba0b418</a>
+  <a href="https://github.com/dksolco-oss">github.com/dksolco-oss</a></address>
+</header>
+<h1>Does the low bid cover the whole job?</h1>
+<p class="lead">If only one bidder prices an item, that’s the first line I’d check. Is it an extra or did everyone else miss required work? The answer can change which bid costs less.</p>
+<section>
+  <h2>Who priced the roof curb?</h2>
+  <p><strong>Industrial general contractor.</strong> I linked drawings, specifications, contracts and bids across trades. We found gaps in responsibility for roof curbs and wall supports before subcontract award.</p>
+  <p><strong>What the team could do.</strong> Ask both the roofer and the HVAC subcontractor, “Does your price include the curb?” If neither included it, the contractor could get a price before signing. Full takeoff preparation at this contractor fell from about 1.5 weeks to about 2 days, leaving more time to question pricing.</p>
+</section>
+<section>
+  <h2>How does the next reviewer catch a conflict?</h2>
+  <p><strong>Specialty subcontractor.</strong> A schedule and a drawing note gave conflicting instructions for the same pipe. Following one without seeing the other could mean paying to do the work twice.</p>
+  <p><strong>What I built.</strong> I built a linked database for plan sets of up to 200 pages. It automatically pulls related notes, schedules and details together. When someone else takes over the review, both instructions are there, even if nobody remembers where the note was. The team can resolve the conflict before installation. Drawing review took about four days less, freeing staff for other project work.</p>
+  <p><strong>Spotlight · Independent prototype.</strong> When two readings disagree, my review screen shows the exact drawing detail, sheet and page. The reviewer can choose the reading the drawing supports or put the item on hold.</p>
+</section>
+<section>
+  <h2>What could change the foundation budget?</h2>
+  <p><strong>Paid advisory.</strong> An owner needed a budget before a soils report was available. I checked differences among three independent takeoffs against the drawings and used five prior concrete bids to inform pricing.</p>
+  <p><strong>What the owner received.</strong> A budget with exclusions and a list of open questions that could move the price, including how deep the piles needed to go.</p>
+</section>
+<section>
+  <h2>How did the office start using AI?</h2>
+  <p><strong>Industrial general contractor.</strong> Staff were concerned about their files. I kept one project separate and showed them how the system organized their job documents. I coached them as they built their own tools for scheduling, inventory, reports and submittals. In an office new to AI, 8 of 11 staff used it daily.</p>
+</section>
+<footer>
+  <p><strong>Comparing bids or building software for contractors?</strong> Email <a href="mailto:dksolco@gmail.com">dksolco@gmail.com</a>.</p>
+  <small>Project and client names are confidential.</small>
+</footer>
 </main>
 </body>
 </html>
